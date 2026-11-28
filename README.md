@@ -1,10 +1,10 @@
 # HID Joystick for ZMK
 
-This module add new Joystick HID Usage Page for ZMK.
+This module add new Joystick / Multi-axis Controller HID Usage Page for ZMK.
 
 ## What it does
 
-It adds a joystick/gamepad hid usage page to ZMK.
+It adds multiple hid usage pages to ZMK as joystick, multi-axis controller, or any vender thing.
 
 ## Installation
 
@@ -112,7 +112,7 @@ CONFIG_USB_HID_DEVICE_COUNT=3
                         reg = <0>;
                         hid-binding-num = <1>;
                         report-id = <1>;
-                        usage = <0x04>; /* HID Usage: Joystick */
+                        usage = <0x04>; /* HID Usage: Joystick (Default) */
                 };
 
                 hid_multi_axis@1 {
