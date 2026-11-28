@@ -1,0 +1,52 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: HID joystick instance
+
+compatible: "zmk,hid-joystick"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+    description: |
+      Numeric registration address of this joystick instance. Input
+      processors select an instance with a matching hid-reg value.
+
+  hid-binding-num:
+    type: int
+    required: false
+    default: 1
+    description: |
+      Number appended to "HID_" to locate the USB HID device binding.
+
+  report-id:
+    type: int
+    required: false
+    default: 1
+    description: |
+      HID report ID used by this instance.
+
+  usage:
+    type: int
+    required: false
+    default: 0x04
+    description: |
+      Generic Desktop usage placed on the top-level application
+      collection. 0x04 is Joystick, 0x08 is Multi-Axis Controller.
+
+  button-count:
+    type: int
+    required: false
+    default: 16
+    description: |
+      Number of buttons exposed by this instance. Must be at most 16,
+      matching the report body.
+
+  ble-report-queue-size:
+    type: int
+    required: false
+    default: 20
+    description: |
+      Number of joystick reports queued for BLE notification.

@@ -6,3 +6,15 @@ description: Input Processor To Intercept As HID Joystick Event
 compatible: "zmk,input-processor-fwd-to-hid-joystick"
 
 include: ip_zero_param.yaml
+
+properties:
+  hid-reg:
+    type: int
+    required: false
+    default: 0
+    description: |
+      reg value of the zmk,hid-joystick instance that receives events.
+  feed-forward:
+    type: boolean
+    description: |
+      Pass the event to the next input processor instead of stopping the chain.
